@@ -214,6 +214,7 @@ public partial class NeteaseProvider
             Position = TimeSpan.FromMilliseconds(Math.Max(0, info.PlayedTime ?? 0)),
             Duration = TimeSpan.FromMilliseconds(Math.Max(0, info.SongDuration ?? 0)),
             Version = info.Version ?? 0,
+            NextEntryId = info.NextSongs?.FirstOrDefault()?.SongBizId,
             NextItemIds = info.NextSongs?
                 .Select(next => next.SongId)
                 .Where(id => !string.IsNullOrEmpty(id))
